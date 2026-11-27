@@ -1,0 +1,14 @@
+# Tests that pass without a GPU (TRITON_SERVER_CPU_ONLY=1) on stock NGC 26.10 and on the criteo-forks build, each with
+# the default (io_pooling off: it is opt-in) and with io_pooling=true injected into the generated models.
+# Format: <L0_dir> [VAR=value ...], see run.sh.
+L0_infer BACKENDS=onnx QA_TAG=default QA_MEM=8g
+L0_infer BACKENDS=onnx QA_TAG=io_pooling TEST_REPO_ARCH=iopoolon QA_MEM=8g
+L0_initializer_as_input QA_TAG=default
+L0_initializer_as_input QA_TAG=io_pooling TEST_REPO_ARCH=iopoolon
+L0_scalar_io QA_TAG=default
+L0_scalar_io QA_TAG=io_pooling TEST_REPO_ARCH=iopoolon
+L0_string_io QA_TAG=default
+L0_string_io QA_TAG=io_pooling TEST_REPO_ARCH=iopoolon
+# Without a GPU only the io_pooling section runs (see hooks/L0_backend_onnxruntime.sh); a qa tree without that section
+# passes trivially.
+L0_backend_onnxruntime
